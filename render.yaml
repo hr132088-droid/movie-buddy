@@ -24,4 +24,4 @@ services:
       - key: CHROMA_DIR
         value: ./data/chroma
       - key: LOOKUP_PATH
-        value: ./storage/catalog.db
+        value: ./data/catalog.db
