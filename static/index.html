@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-mood="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Buddy — Cinema Story</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-backdrop" aria-hidden="true"></div>
+
+  <header class="top-bar" id="topBar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span class="brand-name">Movie Buddy</span>
+    </div>
+    <div class="top-controls">
+      <label class="sr-only" for="langSelect">Voice language</label>
+      <select id="langSelect" class="ctrl-select" aria-label="Voice language">
+        <option value="en-IN" selected>en-IN</option>
+        <option value="hi-IN">hi-IN</option>
+        <option value="kn-IN">kn-IN</option>
+        <option value="ta-IN">ta-IN</option>
+        <option value="te-IN">te-IN</option>
+        <option value="ml-IN">ml-IN</option>
+      </select>
+      <button id="handsFreeBtn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle hands-free voice mode">Hands-free</button>
+      <button id="muteBtn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Mute spoken summary">Mute</button>
+      <label class="sr-only" for="speedSelect">Speech speed</label>
+      <select id="speedSelect" class="ctrl-select" aria-label="Speech speed">
+        <option value="0.9">0.9x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.25">1.25x</option>
+      </select>
+      <button id="stopSpeakBtn" class="ctrl-btn hidden" type="button" aria-label="Stop speaking">Stop</button>
+      <button id="themeBtn" class="ctrl-btn" type="button" aria-label="Toggle dark or light theme">Light</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero" id="heroSection">
+      <div class="hero-copy">
+        <p class="eyebrow">3,000 Curated Titles · India Streaming</p>
+        <h1>Find your next watch by vibe, not endless scrolling.</h1>
+        <p class="welcome-sub">Speak in English, Hinglish, or Kannada-English—or tap a vibe below.</p>
+      </div>
+
+      <div class="orb-wrap" id="orbWrap">
+        <button id="micBtn" class="voice-orb" type="button" aria-label="Push to talk microphone" aria-pressed="false">
+          <span class="orb-core" aria-hidden="true"></span>
+          <span class="orb-label" id="orbLabel">Tap to Speak</span>
+        </button>
+        <p id="voiceNotice" class="voice-notice hidden" role="status"></p>
+      </div>
+
+      <form class="search-dock" id="chatForm" role="search">
+        <label class="sr-only" for="chatInput">Ask Movie Buddy</label>
+        <input id="chatInput" class="chat-input" type="text" maxlength="300" autocomplete="off"
+               placeholder="e.g. light Hindi comedy under 2 hours on Netflix..." />
+        <button id="sendBtn" class="send-btn" type="submit" aria-label="Send request">Find</button>
+      </form>
+
+      <div class="example-chips" id="exampleChips" role="group" aria-label="Example prompts">
+        <button type="button" class="chip example-chip" data-prompt="something light about friendship, Hindi or Kannada, free to watch">Light friendship · Free</button>
+        <button type="button" class="chip example-chip" data-prompt="family thriller on Netflix">Family thriller · Netflix</button>
+        <button type="button" class="chip example-chip" data-prompt="more like Iron Man">More like Iron Man</button>
+        <button type="button" class="chip example-chip" data-prompt="doston ke saath light comedy">🎤 Say: &ldquo;doston ke saath light comedy&rdquo;</button>
+      </div>
+    </section>
+
+    <section class="status-strip hidden" id="statusStrip" aria-live="polite">
+      <div class="trace-steps" id="traceSteps"></div>
+      <span class="mode-badge hidden" id="modeBadge">Quick mode</span>
+    </section>
+
+    <section class="vibe-board hidden" id="vibeBoard" aria-label="Active filters"></section>
+
+    <section class="results-stage" id="resultsStage" aria-live="polite"></section>
+
+    <section class="follow-ups hidden" id="followUps" aria-label="Follow-up suggestions"></section>
+
+    <aside class="shortlist-tray hidden" id="shortlistTray" aria-label="Tonight's list">
+      <div class="shortlist-head">
+        <h2>Tonight's list (<span id="shortlistCount">0</span>)</h2>
+        <div class="shortlist-actions">
+          <button type="button" class="chip" id="compareShortlistBtn">Compare</button>
+          <button type="button" class="chip" id="planShortlistBtn">Plan my night</button>
+          <button type="button" class="chip" id="clearShortlistBtn">Clear</button>
+        </div>
+      </div>
+      <div class="shortlist-items" id="shortlistItems"></div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

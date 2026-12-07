@@ -1,0 +1,8 @@
+{
+  "layout": "PlatformShelf",
+  "platform_groups": {
+    "Netflix": [{"title_id": "m_45002", "title": "Chamatkar", "type": "Movie", "release_year": 1992, "language": "Hindi", "runtime_min": 157, "rating": 6.4, "rating_label": "6.4/10", "certification_in": "U", "why_matches": "Classic Hindi comedy.", "tmdb_url": "https://www.themoviedb.org/movie/45002", "where_to_watch": [{"platform_group": "Netflix", "access_type": "Subscription", "region": "IN", "as_of": "2026-11-21"}]}]
+  },
+  "spoken_summary": "Streaming on Netflix: Chamatkar (1992).",
+  "metadata": {"llm_calls": 0, "source": "fallback", "tool_used": "search_titles"}
+}

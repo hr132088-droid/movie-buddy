@@ -1,0 +1,24 @@
+{
+  "layout": "PickCards",
+  "vibe_chips": [{"key": "language", "label": "language: Hindi", "value": "Hindi"}],
+  "picks": [
+    {
+      "title_id": "m_456570",
+      "title": "Hindi Medium",
+      "type": "Movie",
+      "release_year": 2017,
+      "language": "Hindi",
+      "runtime_min": 132,
+      "rating": 7.3,
+      "rating_label": "7.3/10",
+      "certification_in": "U",
+      "hook": "A couple from Chandni Chowk aspire to give their daughter the best education.",
+      "why_matches": "Matches Mood: Funny, Feel good.",
+      "tmdb_url": "https://www.themoviedb.org/movie/456570",
+      "where_to_watch": [{"platform_group": "Amazon Prime Video", "access_type": "Subscription", "region": "IN", "as_of": "2026-11-21"}]
+    }
+  ],
+  "follow_up_chips": ["Shorter", "Free only", "More like #1"],
+  "spoken_summary": "Top pick: Hindi Medium (2017) on Amazon Prime Video.",
+  "metadata": {"llm_calls": 1, "source": "llm", "tool_used": "search_titles", "timings_ms": {"tool_ms": 42.1, "total_ms": 810.5}}
+}

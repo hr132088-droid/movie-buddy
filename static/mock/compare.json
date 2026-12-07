@@ -1,0 +1,10 @@
+{
+  "layout": "CompareView",
+  "comparison": [
+    {"title_id": "m_1726", "title": "Iron Man", "type": "Movie", "release_year": 2008, "language": "English", "runtime_min": 126, "rating": 7.7, "rating_label": "7.7/10", "certification_in": "UA", "why_matches": "Epic superhero origin.", "tmdb_url": "https://www.themoviedb.org/movie/1726", "where_to_watch": [{"platform_group": "JioHotstar", "access_type": "Subscription", "region": "IN", "as_of": "2026-11-21"}]},
+    {"title_id": "m_299534", "title": "Avengers: Endgame", "type": "Movie", "release_year": 2019, "language": "English", "runtime_min": 181, "rating": 8.2, "rating_label": "8.2/10", "certification_in": "UA", "why_matches": "Epic superhero finale.", "tmdb_url": "https://www.themoviedb.org/movie/299534", "where_to_watch": [{"platform_group": "JioHotstar", "access_type": "Subscription", "region": "IN", "as_of": "2026-11-21"}]}
+  ],
+  "follow_up_chips": ["Plan my night", "Shorter"],
+  "spoken_summary": "Comparing Iron Man (2008) and Avengers: Endgame (2019).",
+  "metadata": {"llm_calls": 0, "source": "fallback", "tool_used": "compare_titles", "timings_ms": {"tool_ms": 8.2, "total_ms": 12.4}}
+}

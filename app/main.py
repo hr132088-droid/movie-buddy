@@ -3,15 +3,28 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 import psutil
 
 from app.schemas import ChatRequest, ChatResponse
 
 load_dotenv()
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+STATIC_DIR = ROOT_DIR / "static"
+
 app = FastAPI(title="Movie Buddy", version="0.2.0")
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+@app.get("/")
+def index() -> FileResponse:
+    """Serve the single-page Movie Buddy frontend."""
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/health")

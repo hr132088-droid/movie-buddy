@@ -1,0 +1,9 @@
+{
+  "layout": "RelaxSuggestions",
+  "relax_suggestions": [
+    {"relaxed_filter": "platform", "removed_value": "netflix", "matching_count": 4},
+    {"relaxed_filter": "era", "removed_value": "1990s", "matching_count": 12}
+  ],
+  "spoken_summary": "No exact matches. Try loosening platform or era.",
+  "metadata": {"llm_calls": 0, "source": "fallback", "tool_used": "relax_filters"}
+}

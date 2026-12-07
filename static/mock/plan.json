@@ -1,0 +1,11 @@
+{
+  "layout": "MovieNightPlan",
+  "plan": {
+    "main": {"title_id": "m_1726", "title": "Iron Man", "type": "Movie", "release_year": 2008, "language": "English", "runtime_min": 126, "rating": 7.7, "rating_label": "7.7/10", "certification_in": "UA", "why_matches": "Main pick.", "tmdb_url": "https://www.themoviedb.org/movie/1726", "where_to_watch": [{"platform_group": "JioHotstar", "access_type": "Subscription", "region": "IN", "as_of": "2026-11-21"}]},
+    "backup": {"title_id": "m_755898", "title": "War of the Worlds", "type": "Movie", "release_year": 2025, "language": "English", "runtime_min": 91, "rating": 4.0, "rating_label": "4.0/10", "certification_in": "Unknown", "certificate_note": "certificate unknown", "why_matches": "Short backup.", "tmdb_url": "https://www.themoviedb.org/movie/755898", "where_to_watch": [{"platform_group": "Amazon Prime Video", "access_type": "Subscription", "region": "IN", "as_of": "2026-11-21"}]},
+    "total_runtime_min": 217,
+    "time_budget": 240
+  },
+  "spoken_summary": "Main pick Iron Man, backup War of the Worlds.",
+  "metadata": {"llm_calls": 1, "source": "llm", "tool_used": "plan_movie_night"}
+}

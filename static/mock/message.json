@@ -1,0 +1,7 @@
+{
+  "layout": "Message",
+  "notice": "I only help with movie and series recommendations. Try asking: 'something light about friendship'.",
+  "follow_up_chips": ["Free Hindi comedy", "Kannada thriller"],
+  "spoken_summary": "I only help with movie and series recommendations.",
+  "metadata": {"llm_calls": 0, "source": "fallback", "tool_used": "guardrail:off_topic"}
+}
