@@ -1,0 +1,101 @@
+{
+  "strategy": "Option A: One chunk per title (id = title_id)",
+  "source": "storage/catalog.db",
+  "chunk_count": 3000,
+  "unique_id_count": 3000,
+  "empty_text_count": 0,
+  "text_length_chars": {
+    "min": 78,
+    "avg": 501.69,
+    "median": 474.5,
+    "max": 1343
+  },
+  "text_length_words": {
+    "min": 10,
+    "avg": 75.66,
+    "max": 218
+  },
+  "shortest_chunks": [
+    {
+      "id": "m_741926",
+      "title": "Sugarless",
+      "chars": 78
+    },
+    {
+      "id": "m_722083",
+      "title": "French Biriyani",
+      "chars": 118
+    },
+    {
+      "id": "m_937053",
+      "title": "Neymar",
+      "chars": 124
+    }
+  ],
+  "longest_chunks": [
+    {
+      "id": "m_729156",
+      "title": "Dandam Dashagunam: The Police",
+      "chars": 1276
+    },
+    {
+      "id": "m_392207",
+      "title": "The Invisible Guardian",
+      "chars": 1286
+    },
+    {
+      "id": "tv_75230",
+      "title": "Vighnaharta Ganesh",
+      "chars": 1343
+    }
+  ],
+  "empty_source_fields_count": {
+    "content_notes": 2449,
+    "genres": 28,
+    "keywords": 632,
+    "length_bucket": 285,
+    "themes": 1286
+  },
+  "metadata_sentinels": {
+    "rules": {
+      "runtime_min": -1,
+      "seasons": -1,
+      "binge_hours": -1.0,
+      "rating": -1.0,
+      "length_bucket": "",
+      "content_notes": ""
+    },
+    "counts": {
+      "binge_hours (-1.0)": 2749,
+      "content_notes ('')": 2449,
+      "length_bucket ('')": 285,
+      "rating (-1.0)": 14,
+      "runtime_min (-1)": 285,
+      "seasons (-1)": 2477
+    }
+  },
+  "metadata_keys": [
+    "title_id",
+    "title",
+    "type",
+    "language",
+    "industry",
+    "release_year",
+    "era",
+    "runtime_min",
+    "length_bucket",
+    "seasons",
+    "binge_hours",
+    "certification_in",
+    "intensity",
+    "free_to_watch",
+    "rating",
+    "vote_count",
+    "popularity",
+    "data_as_of",
+    "platform_groups",
+    "watch_with",
+    "mood",
+    "content_notes"
+  ]
+}
