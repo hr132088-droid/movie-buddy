@@ -1,0 +1,412 @@
+{
+  "source_file": "data/movie_buddy_starter_3000.xlsx",
+  "row_counts": {
+    "titles_total": 3000,
+    "movies": 2477,
+    "series": 523,
+    "where_to_watch_total": 8886,
+    "titles_with_availability": 3000,
+    "orphan_where_to_watch": 0,
+    "titles_without_availability": 0,
+    "title_aliases_total": 9244
+  },
+  "certification_in": {
+    "blanks_turned_unknown": 1226,
+    "variants_fixed_count": 5,
+    "variants_fixed": [
+      {
+        "title_id": "m_155",
+        "from": "UA ",
+        "to": "UA"
+      },
+      {
+        "title_id": "m_22",
+        "from": "UA ",
+        "to": "UA"
+      },
+      {
+        "title_id": "m_49026",
+        "from": "UA ",
+        "to": "UA"
+      },
+      {
+        "title_id": "m_272",
+        "from": "UA ",
+        "to": "UA"
+      },
+      {
+        "title_id": "m_199583",
+        "from": "U/A",
+        "to": "UA"
+      }
+    ],
+    "counts_before_cleaning": {
+      "'A'": 309,
+      "'U'": 497,
+      "'U/A 13+'": 163,
+      "'U/A 16+'": 230,
+      "'U/A 7+'": 33,
+      "'U/A'": 1,
+      "'UA '": 4,
+      "'UA'": 537,
+      "<BLANK>": 1226
+    },
+    "counts_after_cleaning": {
+      "A": 309,
+      "U": 497,
+      "U/A 13+": 163,
+      "U/A 16+": 230,
+      "U/A 7+": 33,
+      "UA": 542,
+      "Unknown": 1226
+    }
+  },
+  "conversions": {
+    "bool_native_free_to_watch": 3000,
+    "bool_native_has_plot": 3000,
+    "int_converted_episodes": 523,
+    "int_converted_release_year": 3000,
+    "int_converted_runtime_min": 2715,
+    "int_converted_seasons": 523,
+    "int_converted_vote_count": 3000
+  },
+  "null_counts_by_column": {
+    "binge_hours": 2749,
+    "content_notes": 2449,
+    "director_or_creator": 92,
+    "episodes": 2477,
+    "genres": 28,
+    "imdb_url": 5,
+    "keywords": 632,
+    "length_bucket": 285,
+    "poster_url": 4,
+    "rating": 14,
+    "runtime_min": 285,
+    "seasons": 2477,
+    "status": 2477,
+    "themes": 1286,
+    "top_cast": 15
+  },
+  "blank_length_bucket": {
+    "total": 285,
+    "by_type": {
+      "Series": 272,
+      "Movie": 13
+    }
+  },
+  "flags_summary": {
+    "free_to_watch_true": 710,
+    "free_to_watch_false": 2290,
+    "has_plot_true": 3000,
+    "has_plot_false": 0
+  },
+  "where_to_watch_summary": {
+    "platform_group_count": 22,
+    "platform_group_counts": {
+      "Apple TV": 1266,
+      "YouTube": 1256,
+      "JioHotstar": 1129,
+      "Amazon Prime Video": 1061,
+      "Netflix": 869,
+      "Amazon (rent or buy)": 686,
+      "Vi Movies and TV": 648,
+      "ZEE5": 448,
+      "Prime Video add on": 423,
+      "Sun NXT": 225,
+      "MX Player": 213,
+      "SonyLIV": 209,
+      "Apple TV add on": 111,
+      "Other": 66,
+      "Lionsgate Play": 51,
+      "ManoramaMAX": 46,
+      "Crunchyroll": 45,
+      "aha": 44,
+      "MUBI": 38,
+      "ShemarooMe": 30,
+      "Hungama Play": 20,
+      "Google Play Movies": 2
+    },
+    "access_type_counts": {
+      "Subscription": 4472,
+      "Rent": 2103,
+      "Buy": 1274,
+      "Free with ads": 1018,
+      "Free": 19
+    },
+    "region_counts": {
+      "IN": 8886
+    },
+    "as_of_counts": {
+      "2026-11-21": 8886
+    }
+  },
+  "anomalies_and_notes": {
+    "watch_with_tokens": {
+      "Friends": 2146,
+      "Alone": 1941,
+      "Family": 1263,
+      "Date": 598,
+      "Anyone": 44
+    },
+    "duplicate_alias_groups_count": 54,
+    "duplicate_alias_groups_sample": {
+      "the lion king": [
+        {
+          "title_id": "m_8587",
+          "title": "The Lion King",
+          "release_year": 1994,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_420818",
+          "title": "The Lion King",
+          "release_year": 2019,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "beauty and the beast": [
+        {
+          "title_id": "m_321612",
+          "title": "Beauty and the Beast",
+          "release_year": 2017,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_10020",
+          "title": "Beauty and the Beast",
+          "release_year": 1991,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_197796",
+          "title": "Beauty and the Beast",
+          "release_year": 2014,
+          "language": "French",
+          "type": "Movie"
+        }
+      ],
+      "lucifer": [
+        {
+          "title_id": "tv_63174",
+          "title": "Lucifer",
+          "release_year": 2016,
+          "language": "English",
+          "type": "Series"
+        },
+        {
+          "title_id": "m_564701",
+          "title": "Lucifer",
+          "release_year": 2019,
+          "language": "Malayalam",
+          "type": "Movie"
+        }
+      ],
+      "alice in wonderland": [
+        {
+          "title_id": "m_12155",
+          "title": "Alice in Wonderland",
+          "release_year": 2010,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_12092",
+          "title": "Alice in Wonderland",
+          "release_year": 1951,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "how to train your dragon": [
+        {
+          "title_id": "m_10191",
+          "title": "How to Train Your Dragon",
+          "release_year": 2010,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_1087192",
+          "title": "How to Train Your Dragon",
+          "release_year": 2025,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "aladdin": [
+        {
+          "title_id": "m_812",
+          "title": "Aladdin",
+          "release_year": 1992,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_420817",
+          "title": "Aladdin",
+          "release_year": 2019,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "the flash": [
+        {
+          "title_id": "tv_60735",
+          "title": "The Flash",
+          "release_year": 2014,
+          "language": "English",
+          "type": "Series"
+        },
+        {
+          "title_id": "m_298618",
+          "title": "The Flash",
+          "release_year": 2023,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "fantastic four": [
+        {
+          "title_id": "m_9738",
+          "title": "Fantastic Four",
+          "release_year": 2005,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_166424",
+          "title": "Fantastic Four",
+          "release_year": 2015,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "godzilla": [
+        {
+          "title_id": "m_124905",
+          "title": "Godzilla",
+          "release_year": 2014,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_929",
+          "title": "Godzilla",
+          "release_year": 1998,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_1678",
+          "title": "Godzilla",
+          "release_year": 1954,
+          "language": "Japanese",
+          "type": "Movie"
+        }
+      ],
+      "war of the worlds": [
+        {
+          "title_id": "m_74",
+          "title": "War of the Worlds",
+          "release_year": 2005,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_755898",
+          "title": "War of the Worlds",
+          "release_year": 2025,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "rocky": [
+        {
+          "title_id": "m_1366",
+          "title": "Rocky",
+          "release_year": 1976,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_587443",
+          "title": "Rocky",
+          "release_year": 2008,
+          "language": "Kannada",
+          "type": "Movie"
+        }
+      ],
+      "the jungle book": [
+        {
+          "title_id": "m_278927",
+          "title": "The Jungle Book",
+          "release_year": 2016,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_9325",
+          "title": "The Jungle Book",
+          "release_year": 1967,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "the little mermaid": [
+        {
+          "title_id": "m_10144",
+          "title": "The Little Mermaid",
+          "release_year": 1989,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_447277",
+          "title": "The Little Mermaid",
+          "release_year": 2023,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "scream": [
+        {
+          "title_id": "m_4232",
+          "title": "Scream",
+          "release_year": 1996,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_646385",
+          "title": "Scream",
+          "release_year": 2022,
+          "language": "English",
+          "type": "Movie"
+        }
+      ],
+      "cinderella": [
+        {
+          "title_id": "m_150689",
+          "title": "Cinderella",
+          "release_year": 2015,
+          "language": "English",
+          "type": "Movie"
+        },
+        {
+          "title_id": "m_11224",
+          "title": "Cinderella",
+          "release_year": 1950,
+          "language": "English",
+          "type": "Movie"
+        }
+      ]
+    },
+    "titles_missing_rating_zero_votes": 14,
+    "titles_missing_poster_url": 4,
+    "titles_missing_imdb_url": 5
+  }
+}
