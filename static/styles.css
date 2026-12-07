@@ -60,8 +60,7 @@ body {
   position: sticky; top: 0; z-index: 30;
   display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between;
   padding: 0.65rem 1rem;
-  background: var(--surface);
-  backdrop-filter: blur(10px);
+  background: var(--surface-solid);
   border-bottom: 1px solid var(--border);
 }
 
@@ -80,7 +79,7 @@ body {
   width: 100%; max-width: 980px; margin: 0 auto; padding: 1.25rem 1rem 3rem; flex: 1;
 }
 
-.hero { text-align: center; padding: 1.25rem 0 1rem; transition: all 0.25s ease; }
+.hero { text-align: center; padding: 1.25rem 0 1rem; transition: padding 0.18s ease; }
 .hero.compact { padding: 0.5rem 0; }
 .hero.compact .hero-copy, .hero.compact .example-chips { display: none; }
 
@@ -135,8 +134,9 @@ body {
 
 .ticket-card {
   display: flex; gap: 0.85rem; padding: 0.9rem; border-radius: 16px;
-  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
-  opacity: 0; transform: translateY(14px); transition: opacity 0.35s ease, transform 0.35s ease;
+  background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow);
+  contain: content; content-visibility: auto; contain-intrinsic-size: 160px;
+  opacity: 0; transform: translateY(14px); transition: opacity 0.22s ease, transform 0.22s ease;
 }
 .ticket-card.visible { opacity: 1; transform: translateY(0); }
 

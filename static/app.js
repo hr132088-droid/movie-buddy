@@ -122,9 +122,12 @@
     const posterBox = node("div", "poster-box");
     if (p.poster_url) {
       const img = document.createElement("img");
-      img.src = p.poster_url;
+      img.src = String(p.poster_url).replace("/t/p/original/", "/t/p/w342/");
       img.alt = `${p.title} poster`;
       img.loading = "lazy";
+      img.decoding = "async";
+      img.width = 86;
+      img.height = 128;
       img.addEventListener("error", () => {
         img.remove();
         posterBox.appendChild(node("span", "badge", p.type));
