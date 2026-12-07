@@ -120,6 +120,7 @@ ALLOWED_LAYOUTS: frozenset[str] = frozenset({
 _URL_RE = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
 _YEAR_RE = re.compile(r"\b(19[3-9]\d|20[0-2]\d)\b")
 _RATING_RE = re.compile(r"\b(\d(?:\.\d)?)\s*/\s*10\b")
+_INDIC_SCRIPT_RE = re.compile(r"[\u0900-\u097F\u0B80-\u0BFF\u0C00-\u0C7F\u0C80-\u0CFF\u0D00-\u0D7F]")
 
 
 def _clean_input_text(message: str) -> str:
@@ -155,7 +156,9 @@ def _find_dataset_title_in_text(text: str) -> str | None:
 
 
 def _has_movie_signal(text: str, context: SessionContext) -> bool:
-    """Return True if text has any movie/series signal or valid session follow-up."""
+    """Return True if text has any movie/series signal, Indic script, or valid session follow-up."""
+    if _INDIC_SCRIPT_RE.search(text):
+        return True
     low = text.lower()
     tokens = set(re.findall(r"[a-zA-Z0-9]+", low))
     if tokens & MOVIE_SIGNAL_WORDS:

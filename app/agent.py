@@ -136,8 +136,10 @@ _PLANNER_TOOLS = [
 ]
 
 _PLANNER_SYSTEM = (
-    "You are Movie Buddy's planner. Understand English, Hinglish, and Kannada-English "
-    "movie/series requests and call exactly ONE local dataset tool. Never invent titles."
+    "You are Movie Buddy's planner. Understand English, Hinglish, Kannada-English, and native "
+    "Indic-script (Tamil, Kannada, Hindi, Telugu, Malayalam) movie/series requests. "
+    "Translate or transliterate any regional-script title or request into English/Romanized search terms "
+    "(and set the language filter if implied) before calling exactly ONE local dataset tool. Never invent titles."
 )
 
 _COMPOSER_SYSTEM = (

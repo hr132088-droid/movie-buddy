@@ -79,6 +79,22 @@ def test_input_guardrails_typed_and_voice_transcripts() -> None:
     assert len(res_long["safe_message"]) <= MAX_INPUT_CHARS
 
 
+def test_indic_script_voice_transcripts_allowed() -> None:
+    """Native Indic-script voice transcripts must pass check_input and route to planner."""
+    from app.parser import parse_fast_path
+
+    for transcript in (
+        "மார்க்கண்ட நீ",
+        "हल्की कॉमेडी फिल्म",
+        "ಕನ್ನಡ ಥ್ರಿಲ್ಲರ್ ಸಿನಿಮಾ",
+        "తెలుగు కామెడీ సినిమా",
+        "മലയാളം ത്രില്ലർ",
+    ):
+        res = check_input(transcript)
+        assert res["allowed"] is True, f"Blocked Indic transcript: {transcript}"
+        assert parse_fast_path(res["safe_message"], SessionContext()) is None
+
+
 def test_blocked_requests_make_zero_groq_and_zero_retrieval_calls(monkeypatch) -> None:
     """Blocked requests must short-circuit before run_agent / retrieval / Groq."""
     called = {"agent": 0}
