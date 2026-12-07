@@ -84,6 +84,18 @@ _PLANNER_TOOLS = [
     {
         "type": "function",
         "function": {
+            "name": "lookup_title",
+            "description": "Look up a specific movie or series by name to get its exact genre, language, rating, overview, and streaming platforms.",
+            "parameters": {
+                "type": "object",
+                "properties": {"title_query": {"type": "string"}},
+                "required": ["title_query"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "find_similar",
             "description": "Find dataset titles similar to a given title.",
             "parameters": {
@@ -138,6 +150,7 @@ _PLANNER_TOOLS = [
 _PLANNER_SYSTEM = (
     "You are Movie Buddy's planner. Understand English, Hinglish, Kannada-English, and native "
     "Indic-script (Tamil, Kannada, Hindi, Telugu, Malayalam) movie/series requests. "
+    "If the user names a specific movie/series or asks 'what genre is <title>?', call lookup_title first. "
     "Translate or transliterate any regional-script title or request into English/Romanized search terms "
     "(and set the language filter if implied) before calling exactly ONE local dataset tool. Never invent titles."
 )
@@ -166,6 +179,8 @@ def _execute_local_tool(tool_name: str, args: dict[str, Any]) -> dict[str, Any]:
             filters=args.get("filters"),
             exclude_ids=excl,
         )
+    if tool_name == "lookup_title":
+        return tools.lookup_title(title_query=args.get("title_query", ""))
     if tool_name == "find_similar":
         return tools.find_similar(
             title=args.get("title", ""),

@@ -724,6 +724,64 @@ def find_similar(
     }
 
 
+def lookup_title(title_query: str) -> dict[str, Any]:
+    """Look up a specific movie/series by exact alias or case-insensitive SQL title match."""
+    tid = resolve_title_alias(title_query)
+    if not tid:
+        q_clean = title_query.strip()
+        if q_clean:
+            conn = _get_conn()
+            try:
+                row = conn.execute(
+                    """
+                    SELECT title_id FROM titles
+                    WHERE LOWER(title) = LOWER(?) OR LOWER(original_title) = LOWER(?)
+                    ORDER BY vote_count DESC LIMIT 1
+                    """,
+                    (q_clean, q_clean),
+                ).fetchone()
+                if not row:
+                    row = conn.execute(
+                        """
+                        SELECT title_id FROM titles
+                        WHERE LOWER(title) LIKE LOWER(?)
+                        ORDER BY vote_count DESC LIMIT 1
+                        """,
+                        (f"%{q_clean}%",),
+                    ).fetchone()
+                if row:
+                    tid = row["title_id"]
+            finally:
+                conn.close()
+
+    if not tid:
+        similar = search_titles(title_query, limit=3)
+        return {
+            "found": False,
+            "title_query": title_query,
+            "picks": similar.get("picks", []),
+        }
+
+    picks = _hydrate_picks([{"title_id": tid, "final_score": 1.0}], {}, title_query)
+    conn = _get_conn()
+    genres_str = ""
+    try:
+        g_row = conn.execute("SELECT genres FROM titles WHERE title_id = ?", (tid,)).fetchone()
+        if g_row and g_row["genres"]:
+            genres_str = g_row["genres"]
+    finally:
+        conn.close()
+
+    if picks:
+        picks[0]["matched_signals"]["genres"] = [g.strip() for g in genres_str.split(",") if g.strip()]
+    return {
+        "found": True,
+        "title_query": title_query,
+        "genres": genres_str,
+        "picks": picks,
+    }
+
+
 def where_to_watch(title_id: str) -> dict[str, Any]:
     """Return exact Indian streaming availability rows from catalog.db."""
     conn = _get_conn()

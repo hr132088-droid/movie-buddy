@@ -95,6 +95,19 @@ def test_indic_script_voice_transcripts_allowed() -> None:
         assert parse_fast_path(res["safe_message"], SessionContext()) is None
 
 
+def test_direct_movie_title_and_genre_lookup() -> None:
+    """Direct movie names and 'what genre is <title>?' pass guardrails and return genres."""
+    from app.tools import lookup_title
+
+    for q in ("Doctor", "What genre is Kalki?", "Mark Antony"):
+        assert check_input(q)["allowed"] is True
+
+    hit = lookup_title("Iron Man")
+    assert hit["found"] is True
+    assert "Action" in hit["genres"]
+    assert len(hit["picks"]) == 1
+
+
 def test_blocked_requests_make_zero_groq_and_zero_retrieval_calls(monkeypatch) -> None:
     """Blocked requests must short-circuit before run_agent / retrieval / Groq."""
     called = {"agent": 0}

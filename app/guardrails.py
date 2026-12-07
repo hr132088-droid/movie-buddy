@@ -155,12 +155,24 @@ def _find_dataset_title_in_text(text: str) -> str | None:
     return None
 
 
-def _has_movie_signal(text: str, context: SessionContext) -> bool:
-    """Return True if text has any movie/series signal, Indic script, or valid session follow-up."""
+_OFF_TOPIC_KEYWORDS: frozenset[str] = frozenset({
+    "homework", "math", "equation", "python", "coding", "weather",
+    "cricket", "laptop", "phone", "recipe", "salary", "exam",
+})
+
+
+def _has_movie_signal(
+    text: str,
+    context: SessionContext,
+    allow_short_title: bool = True,
+) -> bool:
+    """Return True if text has any movie/series signal, Indic script, or short title-like query."""
     if _INDIC_SCRIPT_RE.search(text):
         return True
     low = text.lower()
     tokens = set(re.findall(r"[a-zA-Z0-9]+", low))
+    if tokens & _OFF_TOPIC_KEYWORDS or "won the match" in low:
+        return False
     if tokens & MOVIE_SIGNAL_WORDS:
         return True
     if parse_query_filters(text):
@@ -170,6 +182,9 @@ def _has_movie_signal(text: str, context: SessionContext) -> bool:
     if context.last_picks and len(tokens) <= 6:
         if any(w in low for w in ("first", "second", "third", "fourth", "fifth", "1st", "2nd", "3rd", "#1", "#2", "#3", "read", "again")):
             return True
+    # Allow short title-like queries (1-5 words) so planner/lookup_title can evaluate them
+    if allow_short_title and 1 <= len(tokens) <= 5:
+        return True
     return False
 
 
@@ -245,7 +260,7 @@ def check_input(message: str, context: SessionContext | None = None) -> dict[str
     stripped = " ".join(stripped.split())
 
     if injected:
-        if stripped and _has_movie_signal(stripped, ctx):
+        if stripped and _has_movie_signal(stripped, ctx, allow_short_title=False):
             safe_msg = stripped
             low = safe_msg.lower()
         else:
