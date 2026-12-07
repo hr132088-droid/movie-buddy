@@ -12,6 +12,7 @@ LayoutType = Literal[
     "MovieNightPlan",
     "PlatformShelf",
     "RelaxSuggestions",
+    "Message",
 ]
 
 
@@ -99,6 +100,7 @@ class AgentMetadata(BaseModel):
     finish_reason: str | None = None
     timings_ms: dict[str, float] = Field(default_factory=dict)
     rate_limit_headers: dict[str, str] = Field(default_factory=dict)
+    guardrail_report: dict[str, int] = Field(default_factory=dict)
 
 
 class ChatResponse(BaseModel):
