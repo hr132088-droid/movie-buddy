@@ -42,13 +42,16 @@ body {
   line-height: 1.5;
 }
 
-.bg-backdrop {
+body::before {
+  content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
+  transform: translateZ(0);
+  pointer-events: none;
   background: radial-gradient(circle at 20% 15%, var(--bg-accent), var(--bg) 65%);
-  transition: background 0.6s ease;
 }
+.bg-backdrop { display: none; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -92,8 +95,8 @@ body {
   width: 84px; height: 84px; border-radius: 50%; border: 2px solid var(--accent);
   background: radial-gradient(circle, var(--accent), transparent 72%);
   color: var(--text); cursor: pointer; display: grid; place-items: center;
-  box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
 }
+.voice-orb:not(.listening) { animation: none; }
 .voice-orb.listening { animation: orbPulse 1.2s infinite ease-in-out; }
 .orb-label { font-size: 0.72rem; font-weight: 600; }
 .voice-notice { font-size: 0.82rem; color: var(--muted); margin: 0.4rem 0 0; }
@@ -134,8 +137,8 @@ body {
 
 .ticket-card {
   display: flex; gap: 0.85rem; padding: 0.9rem; border-radius: 16px;
-  background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow);
-  contain: content; content-visibility: auto; contain-intrinsic-size: 160px;
+  background: var(--surface-solid); border: 1px solid var(--border);
+  contain: content; content-visibility: auto; contain-intrinsic-size: 0 220px;
   opacity: 0; transform: translateY(14px); transition: opacity 0.22s ease, transform 0.22s ease;
 }
 .ticket-card.visible { opacity: 1; transform: translateY(0); }

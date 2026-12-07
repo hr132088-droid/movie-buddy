@@ -61,9 +61,16 @@
   state.context = readSession(SESSION_KEY, state.context);
   state.shortlist = readSession(SHORTLIST_KEY, []);
 
-  // --- Scroll collapse & IntersectionObserver ---
+  // --- Scroll collapse (rAF-throttled) & IntersectionObserver ---
+  let scrollTicking = false;
   window.addEventListener("scroll", () => {
-    el.hero.classList.toggle("compact", window.scrollY > 90);
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(() => {
+        el.hero.classList.toggle("compact", window.scrollY > 90);
+        scrollTicking = false;
+      });
+    }
   }, { passive: true });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
