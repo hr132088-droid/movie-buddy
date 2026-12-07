@@ -443,6 +443,30 @@ def write_sqlite(
         conn.execute("CREATE INDEX idx_wtw_title_id ON where_to_watch(title_id);")
         conn.execute("CREATE INDEX idx_wtw_platform_group ON where_to_watch(platform_group);")
         conn.execute("CREATE INDEX idx_wtw_access_type ON where_to_watch(access_type);")
+        conn.execute(
+            """
+            CREATE VIRTUAL TABLE titles_fts USING fts5(
+                title_id UNINDEXED,
+                title,
+                keywords,
+                genres,
+                overview,
+                tokenize='porter unicode61'
+            );
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO titles_fts (title_id, title, keywords, genres, overview)
+            SELECT
+                title_id,
+                title,
+                COALESCE(keywords, ''),
+                COALESCE(genres, ''),
+                COALESCE(overview, '')
+            FROM titles;
+            """
+        )
         conn.commit()
     finally:
         conn.close()

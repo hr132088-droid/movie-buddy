@@ -17,7 +17,7 @@ def test_index_and_static_assets_served() -> None:
     tc = TestClient(app)
     res = tc.get("/")
     assert res.status_code == 200
-    html = res.text
+    html = " ".join(res.text.split())
     assert "This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch." in html
     assert 'src="http' not in html.lower()
 

@@ -150,7 +150,8 @@
 
 - **Goal**: Build a mobile-first, responsive, accessible frontend served directly by FastAPI that dynamically renders structured agent JSON and provides free browser-native voice interaction.
 - **Tasks**:
-  1. Build lightweight static frontend (`static/index.html`, `static/styles.css`, `static/app.js` using vanilla JS / HTMX / Alpine — no heavy framework).
+  1. Serve the Stitch-designed single-page frontend (`ui/index.html`) directly from FastAPI (`GET /`) on Render's single-worker Python server, keeping `static/` mounted for mock/test assets.
+     - Add `IntersectionObserver` scroll-reveal transitions (respecting `prefers-reduced-motion`) and end-to-end `POST /chat` wiring for search forms, example chips, voice transcripts, and Phase 6-validated movie cards.
   2. Implement dynamic layout mapping for all 6 UI components:
      - `PickCards` (1–5 picks with poster, year, language, runtime/seasons, rating, hook, why-it-matches, IN `Where to watch` badges + `as_of` date, TMDB link).
      - `CompareView` (2–3 titles side-by-side table).

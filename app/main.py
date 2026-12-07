@@ -16,6 +16,7 @@ load_dotenv()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = ROOT_DIR / "static"
+UI_DIR = ROOT_DIR / "ui"
 
 app = FastAPI(title="Movie Buddy", version="0.2.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -23,7 +24,7 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 @app.get("/")
 def index() -> FileResponse:
-    """Serve the single-page Movie Buddy frontend."""
+    """Serve the live, agentic Movie Buddy frontend."""
     return FileResponse(STATIC_DIR / "index.html")
 
 
