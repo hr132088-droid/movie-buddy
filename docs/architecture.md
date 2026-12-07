@@ -126,6 +126,7 @@ flowchart TD
   - Simple requests (e.g., `"Free Hindi comedy movies"`, `"next"`, `"only free ones"`, `"compare first and third"`, tapping a `VibeBoard` or `RelaxSuggestions` chip) are parsed deterministically by the rule-based parser, skipping Groq Call 1.
 - **Planner Path (Max 2 LLM calls)**:
   - Nuanced vibe queries (e.g., `"something like 3 Idiots but darker for a late night watch with friends on Netflix under 2 hours"`) use **Groq Call 1** (tool calling) to invoke `find_similar` / `search_titles` / `plan_movie_night`, and **Groq Call 2** to compose concise, grounded reasoning + structured JSON UI payload.
+- **Fixed Groq Free-Tier Settings**: `GROQ_MODEL=openai/gpt-oss-20b`, `GROQ_TEMPERATURE=0.2`, `GROQ_MAX_TOKENS=500` (`max_completion_tokens`), `GROQ_REASONING_EFFORT=low` (`include_reasoning=False`), `GROQ_TIMEOUT_S=8`.
 
 ---
 

@@ -109,7 +109,7 @@
 
 ## Phase 5: Generation with Groq
 
-- **Goal**: Wire the Groq free-tier LLM into a fast, bounded agentic loop (**max 2 LLM calls per turn**) that outputs strictly typed UI JSON and a short spoken summary.
+- **Goal**: Wire the Groq free-tier LLM (`openai/gpt-oss-20b`, `temperature=0.2`, `max_completion_tokens=500`, `reasoning_effort=low`, `timeout=8s`) into a fast, bounded agentic loop (**max 2 LLM calls per turn**) that outputs strictly typed UI JSON and a short spoken summary.
 - **Tasks**:
   1. Implement `app/parser.py`: a deterministic rule-based parser for simple filter queries and voice/chip commands (`"next"`, `"only free ones"`, `"more like the second one"`, `"compare first and third"`, `"read it out"`, `"plan my night"`, tapping `VibeBoard`/`RelaxSuggestions` chips) to **bypass Groq Call 1**.
   2. Implement `app/agent.py` using Groq free-tier tool calling:

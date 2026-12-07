@@ -1,0 +1,106 @@
+[
+  {
+    "id": "I01",
+    "query": "lighthearted Hindi comedy movie",
+    "expected_ids": [
+      "m_19404",
+      "m_360814",
+      "m_297222",
+      "m_10757",
+      "m_7913"
+    ]
+  },
+  {
+    "id": "I02",
+    "query": "Kannada crime thriller",
+    "expected_ids": [
+      "m_564147",
+      "m_587412",
+      "m_858485",
+      "m_219343",
+      "m_397490"
+    ]
+  },
+  {
+    "id": "I03",
+    "query": "Korean romance drama series",
+    "expected_ids": []
+  },
+  {
+    "id": "I04",
+    "query": "short animated family movie under 100 minutes",
+    "expected_ids": [
+      "m_425",
+      "m_502356",
+      "m_301528",
+      "m_1022789",
+      "m_508965"
+    ]
+  },
+  {
+    "id": "I05",
+    "query": "dark sci-fi thriller movie",
+    "expected_ids": [
+      "m_70160",
+      "m_180",
+      "m_63",
+      "m_158015",
+      "m_170"
+    ]
+  },
+  {
+    "id": "I06",
+    "query": "Malayalam family drama",
+    "expected_ids": [
+      "m_268660",
+      "m_575351",
+      "m_117751",
+      "m_1069945",
+      "m_372297"
+    ]
+  },
+  {
+    "id": "I07",
+    "query": "free Hindi movie",
+    "expected_ids": [
+      "m_360814",
+      "m_191714",
+      "m_534780",
+      "m_1160018",
+      "m_7913"
+    ]
+  },
+  {
+    "id": "I08",
+    "query": "Tamil action movie",
+    "expected_ids": [
+      "m_1118224",
+      "m_148284",
+      "m_927342",
+      "m_432139",
+      "m_743563"
+    ]
+  },
+  {
+    "id": "I09",
+    "query": "college friendship movie",
+    "expected_ids": [
+      "m_13",
+      "m_671",
+      "m_68718",
+      "m_315635",
+      "m_673"
+    ]
+  },
+  {
+    "id": "I10",
+    "query": "mind bending mystery thriller",
+    "expected_ids": [
+      "m_550",
+      "m_680",
+      "m_70160",
+      "tv_66732",
+      "m_135397"
+    ]
+  }
+]
