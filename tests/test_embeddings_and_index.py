@@ -21,20 +21,20 @@ from scripts.build_index import build_index
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SAMPLE_CHUNKS_PATH = ROOT_DIR / "data" / "processed" / "sample_chunks.json"
+DATA_CHROMA_DIR = ROOT_DIR / "data" / "chroma"
 
 
 def test_chroma_collection_count_and_config() -> None:
-    """Verify persistent ChromaDB collection has 3,000 vectors with cosine space."""
-    chroma_dir = get_chroma_dir()
-    assert chroma_dir.exists()
-
-    client = chromadb.PersistentClient(
-        path=str(chroma_dir),
-        settings=Settings(anonymized_telemetry=False),
-    )
-    collection = client.get_collection(COLLECTION_NAME)
-    assert collection.count() == 3000
-    assert collection.metadata.get("hnsw:space") == "cosine"
+    """Verify persistent ChromaDB in storage/chroma and data/chroma has 3,000 vectors."""
+    for path in (get_chroma_dir(), DATA_CHROMA_DIR):
+        assert path.exists(), f"Missing ChromaDB directory: {path}"
+        client = chromadb.PersistentClient(
+            path=str(path),
+            settings=Settings(anonymized_telemetry=False),
+        )
+        collection = client.get_collection(COLLECTION_NAME)
+        assert collection.count() == 3000
+        assert collection.metadata.get("hnsw:space") == "cosine"
 
 
 def test_embed_query_dimension_and_lru_cache() -> None:

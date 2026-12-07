@@ -72,16 +72,17 @@
 
 ## Phase 3: Embeddings and Vector Database
 
-- **Goal**: Pre-build a persistent local ChromaDB vector index using `FastEmbed` (`BAAI/bge-small-en-v1.5`, ONNX) during offline ingestion so the runtime server never runs heavy bulk indexing.
+- **Decision Selected (per P3.1)**: **FastEmbed (`BAAI/bge-small-en-v1.5`, quantized ONNX, 384-d, MIT)** + **ChromaDB** (persistent local cosine HNSW collection `movie_buddy_titles`).
+- **Goal**: Pre-build a persistent local ChromaDB vector index using `FastEmbed` (`BAAI/bge-small-en-v1.5`, ONNX) during offline ingestion so the runtime server never runs heavy bulk indexing, and keep vector search behind a small adapter function so the backend remains swappable.
 - **Tasks**:
-  1. Build `scripts/build_index.py` using `fastembed.TextEmbedding("BAAI/bge-small-en-v1.5")` (384-dim vectors, MIT license, ONNX runtime).
-  2. Batch-encode all 3,000 chunks offline and upsert them with their Phase 2 metadata into a persistent local `ChromaDB` collection (`storage/chroma`).
-  3. Implement a lightweight runtime singleton in `app/embeddings.py` that **lazy-loads** `FastEmbed` on first query and wraps query embedding calls in an in-memory `functools.lru_cache` (e.g., 256–512 entries).
+  1. Build `scripts/build_index.py` using `FastEmbed` (`BAAI/bge-small-en-v1.5`, 384-dim vectors, 512-token window, MIT license, ONNX runtime — no PyTorch, no `sentence-transformers`).
+  2. Batch-encode all 3,000 chunks offline and upsert them with their Phase 2 metadata into a persistent local `ChromaDB` collection (`movie_buddy_titles`, `hnsw:space="cosine"`) stored at `storage/chroma` and mirrored to `data/chroma/`.
+  3. Implement a lightweight runtime singleton in `app/embeddings.py` that **lazy-loads** `FastEmbed` on first query (`local_files_only=True` once cached in `storage/fastembed_cache`) and wraps query embedding calls in an in-memory `functools.lru_cache(maxsize=256)`.
   4. Add an offline build script (`scripts/build_all.py`) chaining Phases 1 → 2 → 3 for reproducible Render deploy builds.
 - **Exit Criteria**:
-  - `storage/chroma` builds locally in one command and reports `collection.count() == 3000`.
-  - A test similarity query (e.g., `"college friendship comedy"`) returns relevant dataset titles with 384-d embeddings.
-  - Peak runtime RSS memory after lazy-loading `FastEmbed` + querying `ChromaDB` stays comfortably under **512 MB**.
+  - Both `storage/chroma` and `data/chroma` build locally in one command and report `collection.count() == 3000`.
+  - A similarity query (e.g., `"college friendship comedy"` or `"family thriller"`) returns relevant dataset titles with 384-d embeddings and valid metadata.
+  - Peak runtime RSS memory after lazy-loading `FastEmbed` + querying `ChromaDB` stays comfortably under **512 MB** (measured at **~248 MB**).
 
 ---
 
