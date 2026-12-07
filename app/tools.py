@@ -39,9 +39,30 @@ _bayesian_stats: tuple[float, float] | None = None
 
 
 def _get_db_path() -> Path:
-    env_path = os.getenv("LOOKUP_PATH", "storage/catalog.db").strip()
+    env_path = os.getenv("LOOKUP_PATH", "data/catalog.db").strip()
     p = Path(env_path)
     return p if p.is_absolute() else ROOT_DIR / p
+
+
+def ensure_catalog_ready() -> Path:
+    """Ensure the SQLite catalog exists and has the titles table populated."""
+    db_path = _get_db_path()
+    needs_build = not db_path.exists()
+    if not needs_build:
+        conn = sqlite3.connect(db_path)
+        try:
+            row = conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='titles'"
+            ).fetchone()
+            needs_build = row is None
+        finally:
+            conn.close()
+
+    if needs_build:
+        from scripts.ingest_data import run_ingestion
+
+        run_ingestion(db_path=db_path)
+    return db_path
 
 
 def _get_conn() -> sqlite3.Connection:

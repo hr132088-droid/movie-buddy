@@ -22,6 +22,14 @@ app = FastAPI(title="Movie Buddy", version="0.2.0")
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
+@app.on_event("startup")
+def startup_ensure_catalog() -> None:
+    """Auto-build the SQLite catalog from Excel if missing on Render."""
+    from app.tools import ensure_catalog_ready
+
+    ensure_catalog_ready()
+
+
 @app.get("/")
 def index() -> FileResponse:
     """Serve the live, agentic Movie Buddy frontend."""
